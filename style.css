@@ -1,362 +1,301 @@
-* {
-    font-family: 微軟正黑體;
-    overflow:hidden;
-   
+/* 疼痛指數紀錄 App —— RWD：手機單欄、平板和電腦自動變寬 */
+
+:root {
+  --bg: #fdf1dc;
+  --card: #fff8ec;
+  --line: #efd3ad;
+  --accent: #e8a060;
+  --accent-dark: #c9782f;
+  --text: #5c3a2e;
+  --muted: #8f6e5e;
+  --danger: #d9534f;
+  --radius: 16px;
+  --shadow: 0 6px 18px rgba(92, 58, 46, 0.12);
+  --p1: #8bc48a;
+  --p2: #c7d96a;
+  --p3: #f2c94c;
+  --p4: #f2994a;
+  --p5: #eb5757;
 }
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
 
 body {
-    overflow: hidden; 
-    background-color: white;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    height: calc(var(--vh, 1vh) * 100);
-    margin: 0;
-    padding: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
 }
 
-.big {
-    font-weight: bold;
-    font-size: 30px;
-    margin-bottom: 20px;
-    text-align: center;
+/* 頂部 */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px clamp(16px, 4vw, 40px);
+  background: var(--card);
+  border-bottom: 2px solid var(--line);
+}
+.top h1 { margin: 0; font-size: clamp(18px, 4vw, 22px); }
+.top .sub { margin: 0; font-size: 12px; color: var(--muted); letter-spacing: 0.08em; }
+.top .logo { border-radius: 10px; }
+
+/* 內容寬度：手機全寬、平板和電腦置中限寬 */
+.wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(14px, 3vw, 28px);
 }
 
-h2 {
-    text-align: center;
-    color: #a3a2a3;
+.view { display: none; }
+.view.active { display: block; animation: fade 0.25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.page-title { margin: 8px 0 14px; font-size: clamp(20px, 4vw, 24px); }
+.page-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.page-head .page-title { margin: 0; }
+
+h2 { font-size: 18px; margin: 0 0 8px; }
+
+/* 卡片 */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(16px, 3vw, 24px);
+  margin-bottom: 16px;
 }
 
-h2:hover {
-    color: black;
+/* 按鈕 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--accent-dark);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.08s ease, background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:hover { background: #fff1de; }
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible, .pain-grid button:focus-visible, input:focus-visible {
+  outline: 3px solid #ffb86b;
+  outline-offset: 2px;
+}
+.btn.primary { background: var(--accent); color: #fff; }
+.btn.primary:hover { background: var(--accent-dark); }
+.btn.danger { border-color: var(--danger); color: var(--danger); }
+.btn.danger:hover { background: #fdecec; }
+.btn.danger.block { background: var(--danger); color: #fff; }
+.btn.danger.block:hover { background: #c04440; }
+.btn.ghost { background: transparent; }
+.btn.small { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+.btn.big-btn { min-height: 64px; font-size: 18px; }
+.block { width: 100%; }
+
+.menu { display: grid; gap: 12px; grid-template-columns: 1fr; margin-bottom: 16px; }
+@media (min-width: 560px) { .menu { grid-template-columns: 1fr 1fr; } }
+
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.row.end { justify-content: flex-end; margin-top: 8px; }
+.wrap-row { margin-top: 10px; }
+.file-label { cursor: pointer; }
+
+.hint { color: var(--muted); font-size: 14px; margin: 8px 0; }
+.footer-link { text-align: center; margin: 24px 0 8px; }
+.footer-link a { color: var(--accent-dark); }
+
+/* 表單 */
+.form { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; }
+.field span { font-weight: 600; }
+input[type="text"], input[type="number"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 18px;
+}
+#new-msg { min-height: 1.5em; color: var(--danger); margin: 0; }
+
+/* 紀錄中 */
+.rec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rec-number { font-size: 18px; font-weight: 700; }
+.rec-count { color: var(--muted); font-size: 14px; }
+
+.countdown-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 170px;
+  margin: 12px 0;
+}
+.countdown { text-align: center; }
+.countdown #countdown {
+  display: block;
+  font-size: clamp(64px, 18vw, 104px);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent-dark);
+  font-variant-numeric: tabular-nums;
+}
+.countdown small { color: var(--muted); font-size: 16px; }
+
+.alert {
+  position: absolute;
+  inset: auto 0 auto 0;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0 auto;
+  width: max-content;
+  max-width: 90%;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #fff;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 6px 16px rgba(217, 83, 79, 0.35);
+  pointer-events: none;
+  animation: pop 0.35s ease;
+}
+.alert[hidden] { display: none; }
+@keyframes pop { from { transform: translateY(-50%) scale(0.8); opacity: 0; } to { transform: translateY(-50%) scale(1); opacity: 1; } }
+
+.pick { font-weight: 600; margin: 4px 0 10px; text-align: center; }
+
+.pain-grid {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr;
+  margin-bottom: 8px;
+}
+@media (min-width: 520px) {
+  .pain-grid { grid-template-columns: repeat(5, 1fr); }
+}
+.pain-grid button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 64px;
+  padding: 10px;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  color: #3b2619;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 520px) {
+  .pain-grid button { flex-direction: column; min-height: 96px; }
+}
+.pain-grid button:active { transform: scale(0.97); }
+.pain-grid .num { font-size: 26px; line-height: 1; }
+.pain-grid .name { font-size: 15px; }
+.pain-grid button[data-level="1"] { background: var(--p1); }
+.pain-grid button[data-level="2"] { background: var(--p2); }
+.pain-grid button[data-level="3"] { background: var(--p3); }
+.pain-grid button[data-level="4"] { background: var(--p4); }
+.pain-grid button[data-level="5"] { background: var(--p5); color: #fff; }
+.pain-grid button.on {
+  border-color: #3b2619;
+  box-shadow: 0 0 0 4px rgba(59, 38, 25, 0.18);
+  transform: translateY(-2px);
 }
 
-#container1 {
-    margin: 50px;
-    padding: 10px;
-    width: 300px;
-    height: auto;
-    background-color: white;
-    border-radius: 5px;
-    border-top: 10px solid #108e68;
-    border-bottom: 10px solid #108e68;
-    box-shadow: 0 0px 70px rgba(0, 0, 0, 0.1);
-    text-align: center;
-}
-/* 針對 #choose_pain 下的 .button-container */
-#choose_pain {
-    display: flex;
-    flex-direction: row;  /* 橫向排列按鈕 */
-    gap: 45px;  /* 按鈕之間的間隔 */
-    align-items: center;  /* 垂直居中對齊按鈕 */
-    width: 100%;
-    justify-content: center;  /* 水平居中 */
-}
+/* 紀錄列表 */
+.empty { color: var(--muted); text-align: center; padding: 16px 0; }
 
-#choose_pain button {
-    height: 250px;
-    padding: 10px 20px;
-    font-size: 35px;
-    width: auto;  /* 寬度自適應內容 */
-    border: none;
-    border-radius: 5px;
-    background-color: #108e68;
-    color: white;
-    cursor: pointer;
-    transition: background-color 0.3s;
-    writing-mode: vertical-rl;  /* 設置按鈕中文字垂直排列 */
-    text-align: center;  /* 文字居中對齊 */
-    display: flex;
-    align-items: center;  /* 垂直居中按鈕內容 */
-    justify-content: center;  /* 水平居中按鈕內容 */
+.record { padding: 0; overflow: hidden; }
+.record-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
 }
-
-#choose_pain button .pain-number {
-    display: block;  /* 讓數字成為塊級元素 */
-    font-size: 40px;  /* 數字字型調整 */
-    transform: rotate(-90deg);  /* 旋轉數字為垂直排列 */
-    margin-bottom: 30px;  /* 給數字與文字之間一些間隔 */
-}
-
-#choose_pain button:hover {
-    background-color: rgb(11, 107, 85);
-}
-
-.button-container {
-    display: flex ;
-    flex-direction: column ;
-    gap: 15px;
-    align-items: center;
-    width: 100%;
-}
-
-.button-container button {
-    padding: 10px 20px;
-    font-size: 16px;
-    width: 80%;
-    border: none;
-    border-radius: 5px;
-    background-color: #108e68;
-    color: white;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-.button-container button:hover {
-    background-color: rgb(11, 107, 85);
-}
-
-input {
-    padding: 8px;
-    border: none;
-    border: solid 1px #ccc;
-    border-radius: 5px;
-}
-
-.a {
-    color: white;
-    background: #108e68;
-    width: 120px;
-    height: 50px;
-    margin: 10px;
-    padding: 5px;
-    border-radius: 5px;
-    border: 0px;
-    font-size: 20px;
-    flex: auto;
-}
-
-.a:hover {
-    background-color: rgb(11, 107, 85);
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
-
-table, th, td {
-    border: 1px solid #ddd;
-}
-
-th, td {
-    padding: 12px;
-    text-align: left;
-    font-size: 16px;
-}
-
-th {
-    background-color: #f2f2f2;
-    color: #108e68;
-}
-
-td {
-    background-color: #f9f9f9;
-}
-
-hr {
-    margin-top: 20px;
-    border: 0;
-    border-top: 1px solid #ddd;
-}
-
-.ppt, .de {
-    position: relative;
-    font-weight: bold;
-    font-size: 30px;
-    text-align: center;
-    color: gray;
-    text-decoration: none;
-}
-#recordingNumber{
-    color: #03553c;
-}
-#Number, #Time_Interval {
-    font-size: 18px;
-    width: 250px;
-    height: 40px;
-    margin: 15px;
-    color: #108e68;
-}
-
-#timer {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    font-size: 30px;
-    font-weight: bold;
-    color: #108e68;
-}
-
-.back-button {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    font-size: 24px;
-    cursor: pointer;
-    color: #108e68;
-    background: none;
-    border: none;
-    padding: 0;
-    transition: color 0.3s;
-}
-
-.back-button:hover {
-    color: #065e3a;
-}
-#BackToIndex3 {
-    display: block;
-    margin: 0 auto;
-    text-align: center;
-    font-size: 48px;
-    color: black;
-    background: none;
-    border: none;
-    cursor: pointer;
-}
-.display_area {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%; /* 讓寬度覆蓋父容器 */
-    height: 50px; /* 固定高度，確保空間大小一致 */
-    margin: 20px 0; /* 上下間距 */
-
-}
-
-.alert_text {
-    font-size: 24px;
-    font-weight: bold;
-    color: red;
-    display: none; /* 預設隱藏 */
-}
-.record_text {
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: red;
-    color: white;
-    padding: 10px 20px;
-    font-size: 18px;
-    font-weight: bold;
-    border-radius: 5px;
-    z-index: 1000;
-    display: none; /* 預設隱藏 */
-}
-/* 使 data_page 的 container1 只顯示於視口內 */
-#data_page #container1 {
-    width: 800px;
-    margin: 0;
-    height: 75vh;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-/* data_page 顯示部分 */
-#data_page .big {
-    margin: 20px;
-}
-
-#data_page .data_page {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 20px;
-    overflow-y: auto; /* 啟用垂直滾動 */
-    overflow-x: hidden; /* 禁止水平滾動 */
-    max-height: 80vh; /* 設定最大高度，讓內容不超出視窗高度 */
-    width: 100%; /* 確保內容寬度適配 */
-    box-sizing: border-box; /* 包括 padding 在內 */
-}
-
-/* 記錄顯示區域 */
-.Data_List {
-    width: 100%;
-    max-width: 800px; /* 限制最大寬度 */
-    overflow-x: auto; /* 如果內容超出寬度，允許橫向滾動 */
-    background-color: #f9f9f9;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    padding: 10px;
-}
-
-#Insert_Here {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 10px; /* 每個紀錄間的間距 */
-}
-
-.record {
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    background-color: #ffffff;
-    word-wrap: break-word; /* 自動換行 */
-    overflow: hidden; /* 避免溢出 */
-}
-
-.record ul {
-    padding-left: 20px; /* 適當縮進 */
-}
-
-.record ul li {
-    margin-bottom: 5px; /* 每條記錄之間增加空隙 */
-    line-height: 1.5; /* 增加可讀性 */
-}
-
-.record h3 {
-    font-size: 24px;
-    margin: 0 0 10px 0;
-}
-
-.record p {
-    font-size: 14px;
-    margin: 0 0 10px 0;
-}
-
-.record-details {
-    font-size: 30px;  /* 可根據需求調整字體大小 */
-}
-
 .record-title {
-    display: flex;
-    text-align: center;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 10px;
+  row-gap: 2px;
+  text-align: left;
+  flex: 1 1 200px;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
-.button-group {
-    display: flex;
-    gap: 200px; /* 按鈕之間的間距 */
+.record-title .rn { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+.record-title .meta { color: var(--muted); font-size: 14px; }
+.record-title::after { content: "▾"; margin-left: auto; color: var(--accent-dark); font-size: 14px; }
+.record-title[aria-expanded="true"]::after { content: "▴"; }
+.record-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.record-body { border-top: 1px solid var(--line); padding: 8px 16px 14px; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px dashed var(--line); white-space: nowrap; }
+th { color: var(--muted); font-weight: 600; font-size: 14px; }
+td.lv { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 提示泡泡 */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: min(92vw, 520px);
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--text);
+  color: #fff;
+  box-shadow: var(--shadow);
+  text-align: center;
+  z-index: 10;
+}
+.toast[hidden] { display: none; }
+
+/* 手機：稍微緊湊 */
+@media (max-width: 380px) {
+  body { font-size: 15px; }
+  .btn.big-btn { min-height: 56px; font-size: 17px; }
 }
 
-
-.share-button {
-    color: white;
-    border: none;
-    padding: 5px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    background-color: transparent;  /* 透明背景 */
-    font-size: 20px;
-    margin-left: 10px;  
-}
-.delete-button {
-    color: white;
-    border: none;
-    background-color: transparent;  /* 透明背景 */
-    padding: 5px 10px;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-.delete-button:hover,
-.share-button:hover {
-    opacity: 0.8; /* 懸停效果 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
